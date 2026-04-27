@@ -1,0 +1,46 @@
+{
+  "name": "asl-translator-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension for translating text to American Sign Language with video demonstrations",
+  "main": "background.js",
+  "scripts": {
+    "build": "echo 'No build process needed for this extension'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linter configured'",
+    "package": "zip -r asl-translator-extension.zip . -x '*.git*' 'node_modules/*' '*.DS_Store' '*.zip'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "asl",
+    "sign-language",
+    "translation",
+    "accessibility",
+    "manifest-v3"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/asl-translator-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/asl-translator-extension/issues"
+  },
+  "homepage": "https://github.com/your-username/asl-translator-extension#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "manifest": {
+    "version": 3,
+    "permissions": [
+      "activeTab",
+      "storage"
+    ],
+    "host_permissions": [
+      "https://*/*",
+      "http://*/*"
+    ]
+  }
+} 

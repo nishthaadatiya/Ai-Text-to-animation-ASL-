@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASL Extension UI Test</title>
+    <link rel="stylesheet" href="content_styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-text {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .instructions {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ff9800;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🤟 ASL Extension UI Test</h1>
+        
+        <div class="instructions">
+            <h3>Testing Instructions:</h3>
+            <ol>
+                <li>Load this page with the ASL extension installed</li>
+                <li>Select any text below</li>
+                <li>Look for the 🤟 ASL floating button or right-click context menu</li>
+                <li>Click to trigger the translation popup</li>
+                <li>Verify the UI shows clean design without gloss or hardcoded mentions</li>
+            </ol>
+        </div>
+
+        <div class="test-text">
+            <p><strong>Sample Text 1:</strong> 
+            Oski the Bear (Oski) is the official mascot of the University of California, Berkeley. He made his debut at the 1941 freshman rally and has been a beloved symbol of Cal spirit ever since.</p>
+        </div>
+
+        <div class="test-text">
+            <p><strong>Sample Text 2:</strong> 
+            The Golden Gate Bridge is a suspension bridge spanning the Golden Gate strait between San Francisco and Marin County. It is one of the most photographed bridges in the world.</p>
+        </div>
+
+        <div class="test-text">
+            <p><strong>Sample Text 3:</strong> 
+            American Sign Language (ASL) is a complete, natural language that serves as the predominant sign language of deaf communities in the United States.</p>
+        </div>
+
+        <h2>Expected Clean UI:</h2>
+        <ul>
+            <li>✅ No "ASL Gloss:" section</li>
+            <li>✅ No mentions of "hardcoded" or "demo"</li>
+            <li>✅ Clean "ASL Demonstration" label</li>
+            <li>✅ Professional video presentation</li>
+            <li>✅ "Selected Text:" instead of "Original:"</li>
+        </ul>
+
+        <h2>Demo Popup Preview:</h2>
+        <div id="demo-popup" style="position: relative; margin: 20px 0;">
+            <!-- This will show what the popup should look like -->
+        </div>
+    </div>
+
+    <script>
+        // Simulate the cleaned popup for preview
+        function createDemoPopup() {
+            const demoPopup = document.getElementById('demo-popup');
+            demoPopup.innerHTML = `
+                <div id="asl-translation-popup" style="position: static; transform: none;">
+                    <div class="asl-popup-content">
+                        <div class="asl-popup-header">
+                            <h3>ASL Translation</h3>
+                            <button class="asl-close-btn">×</button>
+                        </div>
+                        <div class="asl-popup-body">
+                            <div class="asl-original-text">
+                                <strong>Selected Text:</strong> "American Sign Language (ASL)"
+                            </div>
+                            <div class="asl-video-section">
+                                <div class="asl-video-grid">
+                                    <div class="asl-video-item">
+                                        <div class="asl-video-header">
+                                            <span class="asl-video-phrase">ASL Demonstration</span>
+                                            <span class="asl-similarity">✓</span>
+                                        </div>
+                                        <div class="video-container asl-video-container">
+                                            <div style="width: 100%; max-width: 300px; height: 200px; background: #e0e0e0; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; color: #666;">
+                                                ASL Video Placeholder
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Create the demo popup when page loads
+        window.addEventListener('load', createDemoPopup);
+    </script>
+</body>
+</html> 

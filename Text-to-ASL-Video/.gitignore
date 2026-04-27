@@ -1,0 +1,32 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+
+# Generated outputs — these get recreated on every run
+generated_videos/
+temp_videos/
+downloads/
+
+# MediaPipe models (downloaded at first setup, ~13MB)
+src/video_generation/models/*.task
+
+# Gensim word2vec cache
+gensim-data/
+
+# Node
+web-app/node_modules/
+web-app/dist/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store

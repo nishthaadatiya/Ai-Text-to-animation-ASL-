@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASL Translator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="header-content">
+        <h1 class="popup-title">
+          <span class="asl-icon">🤟</span>
+          ASL Translator
+        </h1>
+        <p class="popup-subtitle">Select text on any webpage to translate to ASL</p>
+      </div>
+    </header>
+
+    <main class="popup-main">
+      <!-- Quick Translate Section -->
+      <section class="quick-translate">
+        <h2>Quick Translate</h2>
+        <div class="input-group">
+          <textarea 
+            id="quick-translate-input" 
+            placeholder="Enter text to translate..."
+            rows="3"
+          ></textarea>
+          <button id="translate-btn" class="primary-btn">
+            <span class="btn-icon">🤟</span>
+            Translate
+          </button>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section class="settings">
+        <h2>Settings</h2>
+        <div class="setting-group">
+          <label for="api-key-input">API Key:</label>
+          <div class="api-key-container">
+            <input 
+              type="password" 
+              id="api-key-input" 
+              placeholder="Enter your ASL API key"
+            >
+            <button id="save-api-key" class="secondary-btn">Save</button>
+          </div>
+          <small class="help-text">Store your API key to enable real translations</small>
+        </div>
+      </section>
+
+      <!-- Recent Translations -->
+      <section class="recent-translations">
+        <h2>Recent Translations</h2>
+        <div id="translation-history" class="history-list">
+          <div class="loading">Loading...</div>
+        </div>
+        <button id="clear-history" class="text-btn">Clear History</button>
+      </section>
+
+      <!-- Status Section -->
+      <section class="status-section">
+        <div id="status-message" class="status-message"></div>
+      </section>
+    </main>
+
+    <footer class="popup-footer">
+      <div class="footer-content">
+        <p class="version">v1.0.0</p>
+        <div class="footer-links">
+          <a href="#" id="help-link">Help</a>
+          <a href="#" id="feedback-link">Feedback</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Translation Result Modal -->
+  <div id="translation-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>ASL Translation</h3>
+        <button id="close-modal" class="close-btn">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-content">
+          <!-- Translation content will be inserted here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html> 
